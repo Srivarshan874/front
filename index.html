@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Overview — Minimal Expense</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F04E63',
+        'credit': '#15803D',
+        'credit-container': '#ECFDF5',
+        'on-credit-container': '#166534',
+        'debit': '#E11D48',
+        'debit-container': '#FFF1F2',
+        'on-debit-container': '#9F1239',
+        'tint-rose': '#FDEEEF',
+        'tint-sky': '#EEF4FB',
+        'tint-peach': '#FDF3EB',
+        'tint-mint': '#ECFDF5',
+        'light-primary': '#1F242D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F242D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#5D5E63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFDFE4',
+        'light-on-secondary-container': '#2C313A',
+        'light-tertiary': '#140E03',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#2B2314',
+        'light-on-tertiary-container': '#F0E0C9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#1C1B1C',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F8FA',
+        'light-surface-container': '#F0F2F5',
+        'light-surface-container-high': '#E6E8EC',
+        'light-surface-container-highest': '#DCE0E6',
+        'light-on-surface': '#1C1B1C',
+        'light-surface-variant': '#E2E2E8',
+        'light-on-surface-variant': '#5C606B',
+        'light-outline': '#76777C',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#1F242D',
+        'light-inverse-on-surface': '#F3F0F0',
+        'light-inverse-primary': '#C2C6D2',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C2C6D2',
+        'dark-on-primary': '#2C313A',
+        'dark-primary-container': '#1F242D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C6C6CB',
+        'dark-on-secondary': '#2F3034',
+        'dark-secondary-container': '#47494D',
+        'dark-on-secondary-container': '#E2E2E7',
+        'dark-tertiary': '#D3C5AE',
+        'dark-on-tertiary': '#382F1F',
+        'dark-tertiary-container': '#2B2314',
+        'dark-on-tertiary-container': '#F0E0C9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131314',
+        'dark-on-background': '#E5E2E2',
+        'dark-surface': '#131314',
+        'dark-surface-dim': '#131314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0E0E0F',
+        'dark-surface-container-low': '#1C1B1C',
+        'dark-surface-container': '#201F20',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353435',
+        'dark-on-surface': '#E5E2E2',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CC',
+        'dark-outline': '#8F9096',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E5E2E2',
+        'dark-inverse-on-surface': '#313031',
+        'dark-inverse-primary': '#5A5E69',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface-bg: light-dark(#FFFFFF, #131314);
+      --surface-low: light-dark(#F7F8FA, #1C1B1C);
+      --surface-container: light-dark(#F0F2F5, #201F20);
+      --surface-card: #1F242D;
+      --text-primary: light-dark(#1C1B1C, #E5E2E2);
+      --text-muted: light-dark(#5C606B, #C6C6CC);
+      --outline-subtle: light-dark(#E5E7EB, #45474B);
+      --accent-color: #F04E63;
+      --focus-ring: light-dark(#1F242D, #C2C6D2);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    html {
+      accent-color: var(--accent-color);
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      background-color: var(--surface-bg);
+      color: var(--text-primary);
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .field-error {
+      display: none;
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: #E11D48 !important;
+    }
+
+    .amount-box:has(:is(:user-invalid, .user-invalid-fallback)) {
+      box-shadow: inset 0 0 0 1.5px #E11D48;
+    }
+
+    .field-group:has(:is(:user-invalid, .user-invalid-fallback)) .field-error,
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
+      display: flex;
+    }
+
+    input,
+    select,
+    textarea {
+      font-size: max(1rem, 1em);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+      margin: auto;
+      max-height: min(88dvh, 680px);
+      width: min(calc(100vw - 32px), 374px);
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(19, 19, 20, 0.48);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .chart-bar-fill {
+      transition: height 240ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease-out;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (forced-colors: active) {
+      [role="tab"][aria-selected="true"],
+      [aria-current="page"],
+      [data-cat-btn][aria-pressed="true"],
+      [data-filter-type][aria-pressed="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+
+      .chart-bar-fill {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body flex justify-center">
+  <a href="#view-heading" class="skip-link visually-hidden fixed top-3 left-3 z-50 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-4 py-2 font-label text-label-md">
+    Skip to content
+  </a>
+
+  <div class="w-full max-w-[390px] min-h-screen bg-light-surface dark:bg-dark-surface flex flex-col px-page-margin pt-6 pb-28 relative">
+    <div id="app-main" class="flex-1 flex flex-col"></div>
+
+    <!-- Floating Pill Bottom Navigation -->
+    <nav id="bottom-nav" aria-label="Primary"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-[350px] z-30 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-[0_8px_28px_rgba(31,36,45,0.08)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-6 py-3 flex items-center justify-between">
+      <a href="#overview" data-nav-route="overview" aria-label="Overview"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+      </a>
+      <a href="#ledger" data-nav-route="ledger" aria-label="Ledger and Statistics"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+      </a>
+      <a href="#add-note" data-nav-route="add-note" aria-label="Add Credit or Debit Note"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+      </a>
+      <a href="#categories" data-nav-route="categories" aria-label="Categories"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance_wallet</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Native Modal Dialogs -->
+  <dialog id="note-dialog" closedby="any" aria-labelledby="note-dialog-title"></dialog>
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title"></dialog>
+
+  <!-- Polite Status Toast -->
+  <div id="app-toast" role="status" aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface px-4 py-2 font-label text-label-md shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-surface-enter">
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Formatting Helpers
+      // =========================================================================
+      let currencyCode = 'INR';
+
+      function getCurrencyFormatter() {
+        return new Intl.NumberFormat(currencyCode === 'SGD' ? 'en-SG' : 'en-IN', {
+          style: 'currency',
+          currency: currencyCode,
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function getCurrencySymbol() {
+        return getCurrencyFormatter().formatToParts(0).find((part) => part.type === 'currency')?.value || '₹';
+      }
+
+      const monthYearFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
+      const shortMonthDayFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+      const longDayMonthFormatter = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long' });
+      const weekdayFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
+      const shortWeekdayFormatter = new Intl.DateTimeFormat('en-US', { weekday: 'short' });
+      const shortMonthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short' });
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;');
+      }
+
+      function formatCurrency(amount) {
+        return getCurrencyFormatter().format(Math.abs(Number(amount) || 0));
+      }
+
+      function formatSignedCurrency(amount, type) {
+        return (type === 'credit' ? '+' : '−') + formatCurrency(amount);
+      }
+
+      function toDateKey(date) {
+        const d = date || new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return year + '-' + month + '-' + day;
+      }
+
+      function parseDateKey(dateKey) {
+        const parts = dateKey.split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+      }
+
+      function addDays(dateKey, delta) {
+        const date = parseDateKey(dateKey);
+        date.setDate(date.getDate() + delta);
+        return toDateKey(date);
+      }
+
+      function getYearMonth(dateKey) {
+        return dateKey.slice(0, 7);
+      }
+
+      function addMonths(yearMonth, delta) {
+        const parts = yearMonth.split('-').map(Number);
+        const date = new Date(parts[0], parts[1] - 1 + delta, 1, 12, 0, 0, 0);
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+      }
+
+      function formatWeekRange(weekStartKey) {
+        const start = parseDateKey(weekStartKey);
+        const end = parseDateKey(addDays(weekStartKey, 6));
+        return shortMonthDayFormatter.format(start) + ' – ' + shortMonthDayFormatter.format(end);
+      }
+
+      function formatMonthYear(yearMonth) {
+        const parts = yearMonth.split('-').map(Number);
+        return monthYearFormatter.format(new Date(parts[0], parts[1] - 1, 1, 12, 0, 0, 0));
+      }
+
+      function formatShortDate(dateKey) {
+        return shortMonthDayFormatter.format(parseDateKey(dateKey));
+      }
+
+      function formatHeaderDate(dateKey) {
+        const date = parseDateKey(dateKey);
+        return {
+          weekday: weekdayFormatter.format(date),
+          dayMonth: longDayMonthFormatter.format(date),
+        };
+      }
+
+      function formatShortWeekday(dateKey) {
+        return shortWeekdayFormatter.format(parseDateKey(dateKey));
+      }
+
+      function formatShortMonth(yearMonth) {
+        const parts = yearMonth.split('-').map(Number);
+        return shortMonthFormatter.format(new Date(parts[0], parts[1] - 1, 1, 12, 0, 0, 0));
+      }
+
+      function formatTime12h(time24) {
+        const parts = (time24 || '12:00').split(':');
+        let h = Number(parts[0]);
+        const m = Number(parts[1]) || 0;
+        const meridiem = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ' ' + meridiem;
+      }
+
+      function formatFriendlyDateTime(dateKey, time24, todayKey) {
+        const date = parseDateKey(dateKey);
+        const label = dateKey === todayKey
+          ? 'Today, ' + longDayMonthFormatter.format(date)
+          : shortMonthDayFormatter.format(date) + ', ' + date.getFullYear();
+        return label + ' · ' + formatTime12h(time24);
+      }
+
+      function getCurrentTime24(date) {
+        const d = date || new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      // =========================================================================
+      // Store & Categories
+      // =========================================================================
+      const STORAGE_KEY = 'minimal-expense:state:v2';
+
+      const CATEGORIES = {
+        food: {
+          id: 'food',
+          label: 'Food',
+          icon: 'restaurant',
+          tintBg: 'bg-tint-sky dark:bg-sky-950/60',
+          tintText: 'text-light-primary dark:text-sky-200',
+          accentBar: 'bg-sky-500',
+        },
+        shopping: {
+          id: 'shopping',
+          label: 'Shopping',
+          icon: 'shopping_bag',
+          tintBg: 'bg-tint-peach dark:bg-amber-950/50',
+          tintText: 'text-light-primary dark:text-amber-200',
+          accentBar: 'bg-amber-500',
+        },
+        transit: {
+          id: 'transit',
+          label: 'Transit',
+          icon: 'directions_car',
+          tintBg: 'bg-tint-rose dark:bg-rose-950/50',
+          tintText: 'text-light-primary dark:text-rose-200',
+          accentBar: 'bg-accent',
+        },
+        income: {
+          id: 'income',
+          label: 'Income',
+          icon: 'payments',
+          tintBg: 'bg-tint-mint dark:bg-emerald-950/50',
+          tintText: 'text-credit dark:text-emerald-300',
+          accentBar: 'bg-credit',
+        },
+      };
+
+      function buildSeedState(now) {
+        const todayKey = toDateKey(now || new Date());
+        const currentMonth = getYearMonth(todayKey);
+        const dayOffset = (offset) => addDays(todayKey, offset);
+        const prevMonth1 = addMonths(currentMonth, -1);
+        const prevMonth2 = addMonths(currentMonth, -2);
+        const prevMonth3 = addMonths(currentMonth, -3);
+        const prevMonth4 = addMonths(currentMonth, -4);
+        const prevMonth5 = addMonths(currentMonth, -5);
+
+        const notes = [
+          { id: 'seed-1', type: 'debit', amount: 68.40, category: 'food', icon: 'shopping_basket', merchant: "Trader Joe's", note: 'Weekly groceries', date: todayKey, time: '08:45' },
+          { id: 'seed-2', type: 'credit', amount: 850.00, category: 'income', icon: 'payments', merchant: 'Client Retainer', note: 'Design milestone', date: todayKey, time: '10:15' },
+          { id: 'seed-3', type: 'debit', amount: 14.50, category: 'food', icon: 'local_cafe', merchant: 'Blue Bottle Coffee', note: 'Team catch-up', date: todayKey, time: '13:20' },
+          { id: 'seed-4', type: 'debit', amount: 195.00, category: 'shopping', icon: 'fitness_center', merchant: 'Equinox Club', note: 'Monthly membership', date: todayKey, time: '17:30' },
+          { id: 'seed-5', type: 'debit', amount: 160.00, category: 'shopping', icon: 'shopping_bag', merchant: 'Uniqlo', note: 'Winter coat', date: dayOffset(-1), time: '16:10' },
+          { id: 'seed-6', type: 'debit', amount: 18.50, category: 'food', icon: 'restaurant', merchant: 'Sweetgreen', note: 'Lunch bowl', date: dayOffset(-2), time: '12:40' },
+          { id: 'seed-7', type: 'credit', amount: 240.00, category: 'income', icon: 'receipt_long', merchant: 'Flight Refund', note: 'Reimbursed ticket', date: dayOffset(-4), time: '09:30' },
+          { id: 'seed-8', type: 'debit', amount: 42.00, category: 'shopping', icon: 'movie', merchant: 'Alamo Drafthouse', note: 'Weekend tickets', date: dayOffset(-5), time: '19:45' },
+          { id: 'seed-9', type: 'debit', amount: 64.00, category: 'transit', icon: 'directions_car', merchant: 'Metro Transit', note: 'Weekly pass reload', date: dayOffset(-3), time: '08:15' },
+          { id: 'seed-10', type: 'debit', amount: 121.80, category: 'food', icon: 'restaurant', merchant: 'Whole Foods Market', note: 'Pantry restock', date: dayOffset(-4), time: '18:05' },
+          { id: 'seed-11', type: 'credit', amount: 2750.00, category: 'income', icon: 'payments', merchant: 'Studio Payroll', note: 'Monthly retainer deposit', date: currentMonth + '-01', time: '09:00' },
+          { id: 'seed-12', type: 'debit', amount: 1650.00, category: 'shopping', icon: 'home', merchant: 'Oakwood Residences', note: 'Monthly apartment rent', date: currentMonth + '-01', time: '09:05' },
+          { id: 'seed-13', type: 'debit', amount: 84.55, category: 'transit', icon: 'bolt', merchant: 'City Fiber & Power', note: 'Utilities & internet', date: currentMonth + '-01', time: '11:20' },
+          { id: 'seed-14', type: 'debit', amount: 2780.00, category: 'shopping', icon: 'home', merchant: 'November Living & Spend', note: 'Monthly summary', date: prevMonth1 + '-15', time: '12:00' },
+          { id: 'seed-15', type: 'credit', amount: 3400.00, category: 'income', icon: 'payments', merchant: 'November Income', note: 'Payroll & freelance', date: prevMonth1 + '-01', time: '09:00' },
+          { id: 'seed-16', type: 'debit', amount: 2290.00, category: 'shopping', icon: 'home', merchant: 'October Living & Spend', note: 'Monthly summary', date: prevMonth2 + '-15', time: '12:00' },
+          { id: 'seed-17', type: 'debit', amount: 1690.00, category: 'food', icon: 'restaurant', merchant: 'September Living & Spend', note: 'Monthly summary', date: prevMonth3 + '-15', time: '12:00' },
+          { id: 'seed-18', type: 'debit', amount: 2140.00, category: 'transit', icon: 'directions_car', merchant: 'August Living & Spend', note: 'Monthly summary', date: prevMonth4 + '-15', time: '12:00' },
+          { id: 'seed-19', type: 'debit', amount: 1920.00, category: 'food', icon: 'restaurant', merchant: 'July Living & Spend', note: 'Monthly summary', date: prevMonth5 + '-15', time: '12:00' },
+        ];
+
+        const net = notes.reduce((sum, n) => sum + (n.type === 'credit' ? n.amount : -n.amount), 0);
+        const baseBalance = Number((12480.50 - net).toFixed(2));
+        return { baseBalance, notes, notificationsRead: false };
+      }
+
+      class ExpenseStore {
+        constructor() {
+          this.listeners = new Set();
+          this.state = this.load();
+        }
+
+        load() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed.notes) && typeof parsed.baseBalance === 'number') {
+                currencyCode = parsed.currency === 'SGD' ? 'SGD' : 'INR';
+                parsed.currency = currencyCode;
+                return parsed;
+              }
+            }
+          } catch (e) {}
+          const cleanState = { baseBalance: 0, notes: [], currency: 'INR', notificationsRead: true };
+          currencyCode = cleanState.currency;
+          this.persist(cleanState);
+          return cleanState;
+        }
+
+        persist(nextState) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState || this.state));
+          } catch (e) {}
+        }
+
+        subscribe(fn) {
+          this.listeners.add(fn);
+          return () => this.listeners.delete(fn);
+        }
+
+        notify() {
+          this.persist();
+          for (const fn of this.listeners) fn(this.state);
+        }
+
+        getTodayKey() {
+          return toDateKey(new Date());
+        }
+
+        getNotesSorted() {
+          return [...this.state.notes].sort((a, b) => {
+            const aKey = a.date + 'T' + (a.time || '00:00');
+            const bKey = b.date + 'T' + (b.time || '00:00');
+            return bKey.localeCompare(aKey);
+          });
+        }
+
+        getNoteById(id) {
+          return this.state.notes.find((n) => n.id === id) || null;
+        }
+
+        addNote(payload) {
+          const cleanAmount = Math.round(Math.abs(Number(payload.amount)) * 100) / 100;
+          const cat = CATEGORIES[payload.category] ? payload.category : (payload.type === 'credit' ? 'income' : 'food');
+          const created = {
+            id: 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            type: payload.type === 'credit' ? 'credit' : 'debit',
+            amount: cleanAmount,
+            category: cat,
+            icon: CATEGORIES[cat].icon,
+            merchant: payload.merchant.trim(),
+            note: payload.note.trim() || CATEGORIES[cat].label,
+            date: payload.date || this.getTodayKey(),
+            time: payload.time || '12:00',
+          };
+          this.state = { ...this.state, notes: [created, ...this.state.notes] };
+          this.notify();
+          return created;
+        }
+
+        updateNote(id, patch) {
+          const index = this.state.notes.findIndex((n) => n.id === id);
+          if (index === -1) return null;
+          const prev = this.state.notes[index];
+          const nextCat = patch.category && CATEGORIES[patch.category] ? patch.category : prev.category;
+          const updated = {
+            ...prev,
+            ...patch,
+            amount: patch.amount !== undefined ? Math.round(Math.abs(Number(patch.amount)) * 100) / 100 : prev.amount,
+            category: nextCat,
+            icon: patch.category && patch.category !== prev.category ? CATEGORIES[nextCat].icon : prev.icon,
+          };
+          const nextNotes = [...this.state.notes];
+          nextNotes[index] = updated;
+          this.state = { ...this.state, notes: nextNotes };
+          this.notify();
+          return updated;
+        }
+
+        deleteNote(id) {
+          const nextNotes = this.state.notes.filter((n) => n.id !== id);
+          if (nextNotes.length === this.state.notes.length) return false;
+          this.state = { ...this.state, notes: nextNotes };
+          this.notify();
+          return true;
+        }
+
+        markNotificationsRead() {
+          if (this.state.notificationsRead) return;
+          this.state = { ...this.state, notificationsRead: true };
+          this.notify();
+        }
+
+        resetDemoData() {
+          const currency = this.state.currency === 'SGD' ? 'SGD' : 'INR';
+          this.state = { baseBalance: 0, notes: [], currency, notificationsRead: true };
+          this.notify();
+        }
+
+        setCurrentBalance(amount) {
+          const netNotes = this.state.notes.reduce(
+            (sum, n) => sum + (n.type === 'credit' ? n.amount : -n.amount), 0
+          );
+          this.state = { ...this.state, baseBalance: Math.round((Number(amount) - netNotes) * 100) / 100 };
+          this.notify();
+        }
+
+        setCurrency(code) {
+          currencyCode = code === 'SGD' ? 'SGD' : 'INR';
+          this.state = { ...this.state, currency: currencyCode };
+          this.notify();
+        }
+
+        getTotalBalance() {
+          return this.state.notes.reduce(
+            (sum, n) => sum + (n.type === 'credit' ? n.amount : -n.amount),
+            this.state.baseBalance
+          );
+        }
+
+        getMonthSummary(yearMonth) {
+          let credit = 0;
+          let debit = 0;
+          for (const n of this.state.notes) {
+            if (getYearMonth(n.date) === yearMonth) {
+              if (n.type === 'credit') credit += n.amount;
+              else debit += n.amount;
+            }
+          }
+          return { credit: Math.round(credit * 100) / 100, debit: Math.round(debit * 100) / 100 };
+        }
+
+        getTodayNotes(todayKey) {
+          const key = todayKey || this.getTodayKey();
+          return this.getNotesSorted().filter((n) => n.date === key);
+        }
+
+        getWeekSeries(weekStartKey) {
+          const days = [];
+          let totalDebit = 0;
+          let totalCredit = 0;
+          for (let i = 0; i < 7; i += 1) {
+            const dateKey = addDays(weekStartKey, i);
+            let debit = 0;
+            let credit = 0;
+            for (const n of this.state.notes) {
+              if (n.date === dateKey) {
+                if (n.type === 'debit') debit += n.amount;
+                else credit += n.amount;
+              }
+            }
+            totalDebit += debit;
+            totalCredit += credit;
+            days.push({
+              key: dateKey,
+              label: formatShortWeekday(dateKey),
+              debit: Math.round(debit * 100) / 100,
+              credit: Math.round(credit * 100) / 100,
+            });
+          }
+          return {
+            bars: days,
+            totalDebit: Math.round(totalDebit * 100) / 100,
+            totalCredit: Math.round(totalCredit * 100) / 100,
+          };
+        }
+
+        getRolling7DaySeries(endDateKey) {
+          return this.getWeekSeries(addDays(endDateKey || this.getTodayKey(), -6));
+        }
+
+        getSixMonthSeries(endYearMonth) {
+          const months = [];
+          for (let i = -5; i <= 0; i += 1) {
+            const ym = addMonths(endYearMonth, i);
+            const summary = this.getMonthSummary(ym);
+            months.push({ key: ym, label: formatShortMonth(ym), debit: summary.debit, credit: summary.credit });
+          }
+          const current = months[months.length - 1];
+          return { bars: months, totalDebit: current.debit, totalCredit: current.credit };
+        }
+
+        getCategoryBreakdown(yearMonth) {
+          const totals = {};
+          for (const key of Object.keys(CATEGORIES)) {
+            totals[key] = { ...CATEGORIES[key], total: 0, count: 0 };
+          }
+          for (const n of this.state.notes) {
+            if (yearMonth && getYearMonth(n.date) !== yearMonth) continue;
+            const cat = CATEGORIES[n.category] ? n.category : 'shopping';
+            totals[cat].total += n.amount;
+            totals[cat].count += 1;
+          }
+          return Object.values(totals).map((item) => ({
+            ...item,
+            total: Math.round(item.total * 100) / 100,
+          }));
+        }
+
+        toCsv() {
+          const header = ['Date', 'Time', 'Type', 'Category', 'Merchant', 'Note', 'Amount'];
+          const escapeCsv = (val) => '"' + String(val == null ? '' : val).replaceAll('"', '""') + '"';
+          const rows = this.getNotesSorted().map((n) => [
+            n.date,
+            n.time || '',
+            n.type,
+            n.category,
+            n.merchant,
+            n.note,
+            n.type === 'credit' ? n.amount.toFixed(2) : (-n.amount).toFixed(2),
+          ].map(escapeCsv).join(','));
+          return [header.join(','), ...rows].join('\n');
+        }
+      }
+
+      const store = new ExpenseStore();
+
+      // =========================================================================
+      // Accessible Form Validation
+      // =========================================================================
+      let validationInitialized = false;
+      let announcer = null;
+      let announceTimer = null;
+      let announcedField = null;
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+      const dirtyState = new WeakMap();
+      const supportsUserInvalid = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(:user-invalid)');
+
+      function linkError(el, shown) {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      }
+
+      function spokenText(node) {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+          n.replaceWith(n.getAttribute('aria-label') + ': ');
+        });
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      function announceError(el) {
+        if (!announcer || !el.dataset.error) return;
+        const errorEl = document.getElementById(el.dataset.error);
+        if (!errorEl) return;
+        const label = el.labels && el.labels[0] ? spokenText(el.labels[0]) + ': ' : '';
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announcedField = el;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = label + spokenText(errorEl);
+        }, 450);
+      }
+
+      function isFieldUserInvalid(el) {
+        if (supportsUserInvalid) return el.matches(':user-invalid');
+        return el.classList.contains('user-invalid-fallback');
+      }
+
+      function syncFieldAria(el, shouldAnnounce) {
+        if (!el || !el.matches || !el.matches('input, select, textarea')) return;
+        const invalid = isFieldUserInvalid(el);
+        if (invalid) {
+          if (shouldAnnounce && !announced.has(el)) {
+            announceError(el);
+            announced.add(el);
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            if (announcer) announcer.textContent = '';
+          }
+        }
+      }
+
+      function resetFormValidation(form) {
+        if (!form) return;
+        for (const el of form.elements) {
+          if (!el.matches || !el.matches('input, select, textarea')) continue;
+          dirtyState.delete(el);
+          el.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+          el.setCustomValidity('');
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+        }
+      }
+
+      function validateFormAndFocus(form) {
+        let firstInvalid = null;
+        for (const el of form.elements) {
+          if (!el.matches || !el.matches('input, select, textarea')) continue;
+          if (!el.checkValidity()) {
+            if (!supportsUserInvalid) {
+              dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+              el.classList.add('user-invalid-fallback');
+              el.classList.remove('user-valid-fallback');
+            }
+            announced.add(el);
+            syncFieldAria(el, false);
+            if (!firstInvalid) firstInvalid = el;
+          }
+        }
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function initValidation() {
+        if (validationInitialized) return;
+        validationInitialized = true;
+
+        announcer = document.createElement('div');
+        announcer.setAttribute('aria-live', 'polite');
+        announcer.className = 'visually-hidden';
+        document.body.append(announcer);
+
+        document.querySelectorAll('input, select, textarea').forEach((el) => syncFieldAria(el, false));
+
+        document.addEventListener('blur', (e) => {
+          const el = e.target;
+          if (!supportsUserInvalid && el.matches && el.matches('input, select, textarea')) {
+            const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+            state.hasBlurred = true;
+            dirtyState.set(el, state);
+            if (state.hasInteracted) {
+              const valid = el.validity.valid;
+              el.classList.toggle('user-invalid-fallback', !valid);
+              el.classList.toggle('user-valid-fallback', valid);
+            }
+          }
+          syncFieldAria(el, true);
+        }, true);
+
+        document.addEventListener('input', (e) => {
+          const el = e.target;
+          if (!el.matches || !el.matches('input, select, textarea')) return;
+          if (!supportsUserInvalid) {
+            const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+            state.hasInteracted = true;
+            dirtyState.set(el, state);
+            if (state.hasBlurred) {
+              const valid = el.validity.valid;
+              el.classList.toggle('user-invalid-fallback', !valid);
+              el.classList.toggle('user-valid-fallback', valid);
+            }
+          }
+          if (el.hasAttribute('aria-invalid')) syncFieldAria(el, false);
+        });
+
+        document.addEventListener('change', (e) => syncFieldAria(e.target, true), true);
+
+        document.addEventListener('invalid', (e) => {
+          const el = e.target;
+          if (!supportsUserInvalid && el.matches && el.matches('input, select, textarea')) {
+            dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+            el.classList.add('user-invalid-fallback');
+          }
+          announced.add(el);
+          syncFieldAria(el, false);
+        }, true);
+
+        document.addEventListener('reset', (e) => {
+          setTimeout(() => resetFormValidation(e.target));
+        }, true);
+      }
+
+      // =========================================================================
+      // Dialogs & Theme Helpers
+      // =========================================================================
+      function bindDialogLightDismiss(dialog) {
+        if (!dialog) return;
+        dialog.addEventListener('close', () => {
+          dialog.returnValue = '';
+        });
+        if ('closedBy' in HTMLDialogElement.prototype) return;
+
+        const isOutside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e)) dialog.close();
+        });
+      }
+
+      function getStoredTheme() {
+        try {
+          const val = localStorage.getItem('color-scheme');
+          if (val === 'light' || val === 'dark') return val;
+        } catch (e) {}
+        return 'system';
+      }
+
+      function applyTheme(mode) {
+        const resolved = mode === 'light' || mode === 'dark' ? mode : 'system';
+        try {
+          if (resolved === 'system') localStorage.removeItem('color-scheme');
+          else localStorage.setItem('color-scheme', resolved);
+        } catch (e) {}
+
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = resolved === 'system' ? 'light dark' : resolved;
+
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = resolved === 'dark' || (resolved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+
+      function openNoteDetailDialog({ dialog, note, todayKey, onEdit, onDelete }) {
+        if (!dialog || !note) return;
+        const cat = CATEGORIES[note.category] || CATEGORIES.shopping;
+        const isCredit = note.type === 'credit';
+        const amountColor = isCredit
+          ? 'text-credit dark:text-emerald-400'
+          : 'text-light-on-surface dark:text-dark-on-surface';
+        const badgeClasses = isCredit
+          ? 'text-on-credit-container bg-credit-container dark:bg-emerald-950/70 dark:text-emerald-300'
+          : 'text-on-debit-container bg-debit-container dark:bg-rose-950/70 dark:text-rose-300';
+
+        dialog.innerHTML = `
+          <div class="max-h-[88dvh] overflow-y-auto rounded-xl bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 shadow-xl text-light-on-surface dark:text-dark-on-surface">
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-md ${cat.tintBg} ${cat.tintText} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">${escapeHtml(note.icon || cat.icon)}</span>
+                </div>
+                <div class="min-w-0">
+                  <h1 id="note-dialog-title" class="font-title text-title-lg truncate">${escapeHtml(note.merchant)}</h1>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(cat.label)}</p>
+                </div>
+              </div>
+              <button type="button" data-dialog-close aria-label="Close details" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-4 mb-5 flex items-center justify-between">
+              <div>
+                <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-0.5">Amount</span>
+                <p class="font-display text-display-lg-mobile tabular-nums ${amountColor}">${escapeHtml(formatSignedCurrency(note.amount, note.type))}</p>
+              </div>
+              <span class="inline-block font-label text-label-md px-3 py-1 rounded-full ${badgeClasses}">
+                ${isCredit ? 'Credit' : 'Debit'}
+              </span>
+            </div>
+
+            <dl class="flex flex-col gap-3 mb-6 text-body-md">
+              <div class="flex items-center justify-between gap-4 py-2 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Note</dt>
+                <dd class="font-medium text-right">${escapeHtml(note.note || '—')}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-2 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Date &amp; Time</dt>
+                <dd class="font-medium text-right">${escapeHtml(formatFriendlyDateTime(note.date, note.time, todayKey))}</dd>
+              </div>
+            </dl>
+
+            <p id="delete-confirm-hint" class="font-body text-body-md text-debit dark:text-rose-300 mb-3 min-h-[18px] invisible">
+              Tap Confirm Delete to permanently remove this note.
+            </p>
+
+            <div class="flex items-center justify-between gap-2.5">
+              <button type="button" id="btn-delete-confirm" hidden aria-describedby="delete-confirm-hint" class="rounded-full bg-debit text-white px-4 py-2.5 font-label text-label-lg hover:opacity-90">
+                Confirm Delete
+              </button>
+              <button type="button" id="btn-delete-start" class="rounded-full bg-debit-container dark:bg-rose-950/60 text-on-debit-container dark:text-rose-300 px-4 py-2.5 font-label text-label-lg hover:opacity-90">
+                Delete
+              </button>
+              <button type="button" id="btn-edit-note" autofocus class="flex-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-90">
+                Edit Note
+              </button>
+            </div>
+          </div>
+        `;
+
+        dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+        dialog.querySelector('#btn-edit-note')?.addEventListener('click', () => {
+          dialog.close();
+          onEdit(note);
+        });
+
+        const deleteStart = dialog.querySelector('#btn-delete-start');
+        const deleteConfirm = dialog.querySelector('#btn-delete-confirm');
+        const deleteHint = dialog.querySelector('#delete-confirm-hint');
+
+        deleteStart?.addEventListener('click', () => {
+          deleteStart.hidden = true;
+          deleteConfirm.hidden = false;
+          deleteHint.classList.remove('invisible');
+          deleteConfirm.focus();
+        });
+
+        deleteConfirm?.addEventListener('click', () => {
+          dialog.close();
+          onDelete(note);
+        });
+
+        dialog.showModal();
+      }
+
+      function openSettingsDialog({ dialog, stats, currentBalance, currency, onExportCsv, onResetDemo, onSetBalance, onCurrencyChange }) {
+        if (!dialog) return;
+        const currentTheme = getStoredTheme();
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const systemStateLabel = 'System (' + (prefersDark ? 'Dark' : 'Light') + ')';
+
+        dialog.innerHTML = `
+          <div class="rounded-xl bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-6 shadow-xl text-light-on-surface dark:text-dark-on-surface">
+            <div class="flex items-center justify-between mb-5">
+              <h1 id="settings-dialog-title" class="font-title text-title-lg">Activity &amp; Preferences</h1>
+              <button type="button" data-dialog-close aria-label="Close preferences" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <section class="mb-5">
+              <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2.5">Recent Alerts</h2>
+              <div class="rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container p-3.5 flex items-start gap-3">
+                <span class="w-8 h-8 rounded-md bg-tint-mint dark:bg-emerald-950/50 text-credit dark:text-emerald-300 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_down</span>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md">Weekly spending update</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    ${escapeHtml(formatCurrency(stats.weeklyDebit))} spent in the last 7 days across ${stats.noteCount} total ledger entries.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="mb-5">
+              <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2.5">Appearance</h2>
+              <div role="radiogroup" aria-label="Color theme" class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+                ${[
+                  { id: 'system', label: systemStateLabel },
+                  { id: 'light', label: 'Light' },
+                  { id: 'dark', label: 'Dark' },
+                ].map((opt) => {
+                  const active = currentTheme === opt.id;
+                  return `
+                    <button type="button" role="radio" aria-checked="${active}" data-theme-option="${opt.id}"
+                      class="rounded-full py-2 px-2 font-label text-label-md transition-colors duration-state-change ${
+                        active
+                          ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                          : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                      }">
+                      ${escapeHtml(opt.label)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <section class="mb-5 flex flex-col gap-3">
+              <label for="currency-select" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Currency</label>
+              <select id="currency-select" class="w-full rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+                <option value="INR" ${currency === 'INR' ? 'selected' : ''}>Indian Rupee (INR · ₹)</option>
+                <option value="SGD" ${currency === 'SGD' ? 'selected' : ''}>Singapore Dollar (SGD · S$)</option>
+              </select>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Changing currency changes how amounts are displayed; it does not convert values.</p>
+            </section>
+
+            <form id="current-balance-form" class="mb-5 flex flex-col gap-3">
+              <label for="current-balance-input" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Set current balance</label>
+              <div class="flex items-center gap-2">
+                <span id="current-balance-symbol" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(getCurrencySymbol())}</span>
+                <input id="current-balance-input" type="number" step="0.01" value="${Number(currentBalance).toFixed(2)}" required
+                  class="min-w-0 flex-1 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+                <button type="submit" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-4 py-3 font-label text-label-md">Save</button>
+              </div>
+            </form>
+
+            <section class="flex flex-col gap-2.5 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <button type="button" id="btn-export-csv" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high px-4 py-2.5 font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export Ledger CSV</span>
+              </button>
+              <button type="button" id="btn-reset-demo" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-debit-container dark:bg-rose-950/60 text-on-debit-container dark:text-rose-300 px-4 py-2.5 font-label text-label-lg hover:opacity-90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+                <span>Reset All Expenses &amp; Balance</span>
+              </button>
+            </section>
+          </div>
+        `;
+
+        dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+
+        dialog.querySelector('#currency-select')?.addEventListener('change', (event) => {
+          onCurrencyChange(event.target.value);
+          const symbol = dialog.querySelector('#current-balance-symbol');
+          if (symbol) symbol.textContent = getCurrencySymbol();
+        });
+
+        dialog.querySelector('#current-balance-form')?.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const value = Number(dialog.querySelector('#current-balance-input').value);
+          if (!Number.isFinite(value)) return;
+          onSetBalance(value);
+          dialog.close();
+        });
+
+        dialog.querySelectorAll('[data-theme-option]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.themeOption;
+            applyTheme(mode);
+            dialog.querySelectorAll('[data-theme-option]').forEach((other) => {
+              const isSelected = other.dataset.themeOption === mode;
+              other.setAttribute('aria-checked', String(isSelected));
+              other.className = 'rounded-full py-2 px-2 font-label text-label-md transition-colors duration-state-change ' + (
+                isSelected
+                  ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                  : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+              );
+            });
+          });
+        });
+
+        dialog.querySelector('#btn-export-csv')?.addEventListener('click', () => {
+          onExportCsv();
+          dialog.close();
+        });
+
+        const resetBtn = dialog.querySelector('#btn-reset-demo');
+        let resetArmed = false;
+        resetBtn?.addEventListener('click', () => {
+          if (!resetArmed) {
+            resetArmed = true;
+            resetBtn.querySelector('span:last-child').textContent = 'Tap again to confirm — this cannot be undone';
+            return;
+          }
+          onResetDemo();
+          dialog.close();
+        });
+
+        dialog.showModal();
+      }
+
+      // =========================================================================
+      // Main Application Views & Router
+      // =========================================================================
+      const uiState = {
+        route: 'overview',
+        previousRoute: 'overview',
+        overviewPeriod: 'weekly',
+        ledgerPeriod: 'weekly',
+        ledgerWeekStart: null,
+        ledgerMonth: null,
+        ledgerFilterType: 'all',
+        ledgerFilterCategory: 'all',
+        ledgerQuery: '',
+        categoriesSelected: 'all',
+        inspectedBarKey: null,
+        editingNoteId: null,
+        draftNote: null,
+        dateEditorOpen: false,
+      };
+
+      let appMain;
+      let bottomNav;
+      let noteDialog;
+      let settingsDialog;
+      let toastEl;
+      let toastTimer = null;
+
+      function initPeriodAnchors() {
+        const todayKey = store.getTodayKey();
+        uiState.ledgerWeekStart = addDays(todayKey, -6);
+        uiState.ledgerMonth = getYearMonth(todayKey);
+      }
+
+      function showToast(message) {
+        if (!toastEl) return;
+        clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function getRouteFromHash() {
+        const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+        if (['overview', 'ledger', 'categories', 'add-note'].includes(hash)) return hash;
+        return 'overview';
+      }
+
+      function createFreshDraft(note) {
+        const todayKey = store.getTodayKey();
+        if (note) {
+          return {
+            type: note.type,
+            amount: note.amount.toFixed(2),
+            category: note.category,
+            merchant: note.merchant,
+            note: note.note,
+            date: note.date,
+            time: note.time || '12:00',
+          };
+        }
+        return {
+          type: 'debit',
+          amount: '',
+          category: 'food',
+          merchant: '',
+          note: '',
+          date: todayKey,
+          time: getCurrentTime24(),
+        };
+      }
+
+      function navigate(route, options) {
+        const opts = options || {};
+        if (route !== uiState.route && uiState.route !== 'add-note') {
+          uiState.previousRoute = uiState.route;
+        }
+        if (route === 'add-note') {
+          uiState.editingNoteId = opts.editNoteId || null;
+          const existing = uiState.editingNoteId ? store.getNoteById(uiState.editingNoteId) : null;
+          uiState.draftNote = createFreshDraft(existing);
+          uiState.dateEditorOpen = false;
+        } else {
+          uiState.editingNoteId = null;
+          uiState.inspectedBarKey = null;
+        }
+
+        if (opts.filterCategory !== undefined) {
+          uiState.ledgerFilterCategory = opts.filterCategory;
+        }
+
+        uiState.route = route;
+        if (window.location.hash !== '#' + route) {
+          window.location.hash = '#' + route;
+        }
+
+        const updateDom = () => render();
+
+        if (document.startViewTransition) {
+          const transition = document.startViewTransition(updateDom);
+          transition.finished
+            .catch(() => {})
+            .finally(() => {
+              if (opts.focusHeading !== false) {
+                document.getElementById('view-heading')?.focus();
+              }
+            });
+        } else {
+          updateDom();
+          if (opts.focusHeading !== false) {
+            document.getElementById('view-heading')?.focus();
+          }
+        }
+      }
+
+      function updateDocumentTitle() {
+        const titles = {
+          overview: 'Overview — Minimal Expense',
+          ledger: 'Ledger — Minimal Expense',
+          categories: 'Categories — Minimal Expense',
+          'add-note': uiState.editingNoteId ? 'Edit Note — Minimal Expense' : 'Add Note — Minimal Expense',
+        };
+        document.title = titles[uiState.route] || 'Minimal Expense';
+      }
+
+      function updateBottomNav() {
+        const showNav = uiState.route !== 'add-note';
+        bottomNav.classList.toggle('hidden', !showNav);
+        if (!showNav) return;
+
+        bottomNav.querySelectorAll('[data-nav-route]').forEach((link) => {
+          const target = link.dataset.navRoute;
+          const isActive = target === uiState.route;
+          const icon = link.querySelector('.material-symbols-outlined');
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+            link.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full text-light-primary dark:text-dark-primary transition-colors duration-state-change';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            link.removeAttribute('aria-current');
+            link.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change';
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+      }
+
+      function renderTopHeader({ subtitle, title }) {
+        const unread = !store.state.notificationsRead;
+        return `
+          <header class="flex items-center justify-between mb-6">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${escapeHtml(subtitle)}</p>
+              <h1 id="view-heading" tabindex="-1" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface focus:outline-none">${escapeHtml(title)}</h1>
+            </div>
+            <button type="button" data-action="open-settings" aria-label="Open preferences and settings"
+              class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              ${unread ? '<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>' : ''}
+            </button>
+          </header>
+        `;
+      }
+
+      function renderBarChart(bars, { trackHeightClass, barWidthClass, gridColsClass, inspectedKey }) {
+        const maxDebit = Math.max(...bars.map((b) => b.debit), 1);
+        let peakKey = null;
+        let peakVal = -1;
+        for (const b of bars) {
+          if (b.debit >= peakVal) {
+            peakVal = b.debit;
+            peakKey = b.key;
+          }
+        }
+        const activeKey = inspectedKey && bars.some((b) => b.key === inspectedKey) ? inspectedKey : peakKey;
+        const activeBar = bars.find((b) => b.key === activeKey);
+
+        return `
+          <div>
+            <div class="flex items-center justify-between min-h-[20px] mb-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                ${activeBar ? escapeHtml(activeBar.label) + ' spend' : ''}
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                ${activeBar ? escapeHtml(formatCurrency(activeBar.debit)) : ''}
+              </span>
+            </div>
+            <div class="grid ${gridColsClass} items-end pt-2 pb-1">
+              ${bars.map((bar) => {
+                const pct = bar.debit > 0 ? Math.max(12, Math.round((bar.debit / maxDebit) * 100)) : 6;
+                const isPeak = bar.key === peakKey && bar.debit > 0;
+                const isSelected = bar.key === activeKey;
+                const fillClass = isPeak
+                  ? 'bg-accent'
+                  : isSelected
+                    ? 'bg-light-primary/80 dark:bg-dark-primary/80'
+                    : 'bg-light-primary dark:bg-dark-primary';
+
+                return `
+                  <button type="button" data-bar-key="${escapeHtml(bar.key)}" aria-pressed="${isSelected}"
+                    aria-label="${escapeHtml(bar.label + ': ' + formatCurrency(bar.debit))}"
+                    class="group flex flex-col items-center gap-2 focus:outline-none">
+                    <span class="${barWidthClass} ${trackHeightClass} rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-end overflow-hidden ${isSelected ? 'ring-2 ring-light-primary/20 dark:ring-dark-primary/30' : ''}">
+                      <span class="chart-bar-fill w-full rounded-full ${fillClass}" style="height: ${pct}%"></span>
+                    </span>
+                    <span class="font-label text-label-md ${isSelected ? 'text-light-on-surface dark:text-dark-on-surface font-semibold' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${escapeHtml(bar.label)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderNoteRow(note, { subtitleMode }) {
+        const cat = CATEGORIES[note.category] || CATEGORIES.shopping;
+        const isCredit = note.type === 'credit';
+        const amountColor = isCredit
+          ? 'text-credit dark:text-emerald-400'
+          : 'text-light-on-surface dark:text-dark-on-surface';
+        const badgeClasses = isCredit
+          ? 'text-on-credit-container bg-credit-container dark:bg-emerald-950/70 dark:text-emerald-300'
+          : 'text-on-debit-container bg-debit-container dark:bg-rose-950/70 dark:text-rose-300';
+        const datePart = subtitleMode === 'time' ? formatTime12h(note.time) : formatShortDate(note.date);
+
+        return `
+          <li data-note-type="${note.type}">
+            <button type="button" data-open-note="${escapeHtml(note.id)}"
+              class="w-full text-left flex items-center justify-between gap-3 rounded-md p-1.5 -mx-1.5 transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-md ${cat.tintBg} ${cat.tintText} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">${escapeHtml(note.icon || cat.icon)}</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">${escapeHtml(note.merchant)}</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">${escapeHtml(datePart)} · ${escapeHtml(note.note)}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-title text-title-md ${amountColor} tabular-nums">${escapeHtml(formatSignedCurrency(note.amount, note.type))}</p>
+                <span class="inline-block font-label text-label-md ${badgeClasses} px-2 py-0.5 rounded-full">
+                  ${isCredit ? 'Credit' : 'Debit'}
+                </span>
+              </div>
+            </button>
+          </li>
+        `;
+      }
+
+      function renderOverview() {
+        const todayKey = store.getTodayKey();
+        const headerDate = formatHeaderDate(todayKey);
+        const currentMonth = getYearMonth(todayKey);
+        const monthSummary = store.getMonthSummary(currentMonth);
+        const totalBalance = store.getTotalBalance();
+        const shortMonthName = new Intl.DateTimeFormat('en-US', { month: 'short' }).format(new Date());
+
+        const isWeekly = uiState.overviewPeriod === 'weekly';
+        const weekStart = addDays(todayKey, -6);
+        const weeklyData = store.getRolling7DaySeries(todayKey);
+        const monthlyData = store.getSixMonthSeries(currentMonth);
+
+        const periodSubtitle = isWeekly ? formatWeekRange(weekStart) : formatMonthYear(currentMonth);
+        const periodTotal = isWeekly ? weeklyData.totalDebit : monthlyData.totalDebit;
+        const todayNotes = store.getTodayNotes(todayKey);
+
+        return `
+          ${renderTopHeader({ subtitle: headerDate.weekday, title: headerDate.dayMonth })}
+
+          <main class="flex flex-col gap-section">
+            <article class="w-full rounded-xl bg-light-primary-container text-light-on-primary-container p-6 shadow-sm relative overflow-hidden">
+              <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-light-on-primary-container/5 pointer-events-none"></div>
+              <div class="absolute -right-4 -bottom-14 w-48 h-48 rounded-full bg-light-on-primary-container/5 pointer-events-none"></div>
+
+              <header class="flex items-center justify-between mb-2 relative z-10">
+                <span class="font-label text-label-md text-light-inverse-primary">Total Balance</span>
+                <div class="flex items-center gap-3">
+                  <button type="button" data-action="open-settings" class="font-label text-label-md text-light-inverse-primary hover:text-light-on-primary-container">Set balance</button>
+                  <a href="#ledger" data-nav-link="ledger" aria-label="View full ledger"
+                    class="text-light-inverse-primary hover:text-light-on-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                  </a>
+                </div>
+              </header>
+
+              <div class="mb-5 relative z-10">
+                <p class="font-display text-display-lg-mobile text-light-on-primary-container tabular-nums">${escapeHtml(formatCurrency(totalBalance))}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3.5 border-t border-light-on-primary-container/15 relative z-10">
+                <div>
+                  <span class="block font-label text-label-md text-light-inverse-primary">Credit (${escapeHtml(shortMonthName)})</span>
+                  <span class="font-title text-title-md text-light-on-primary-container tabular-nums">${escapeHtml(formatSignedCurrency(monthSummary.credit, 'credit'))}</span>
+                </div>
+                <div class="text-right">
+                  <span class="block font-label text-label-md text-light-inverse-primary">Debit (${escapeHtml(shortMonthName)})</span>
+                  <span class="font-title text-title-md text-light-on-primary-container tabular-nums">${escapeHtml(formatSignedCurrency(monthSummary.debit, 'debit'))}</span>
+                </div>
+              </div>
+            </article>
+
+            <section aria-label="Expenses summary" class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Expenses</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(periodSubtitle)}</p>
+                </div>
+                <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">${escapeHtml(formatCurrency(periodTotal))}</p>
+              </div>
+
+              <div class="w-full">
+                <div role="tablist" aria-label="Expense period" data-tablist="overview-period"
+                  class="grid grid-cols-2 gap-2 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <button type="button" role="tab" id="tab-overview-weekly" aria-selected="${isWeekly}" tabindex="${isWeekly ? 0 : -1}"
+                    data-period-target="overview" data-period-value="weekly"
+                    class="rounded-full py-2 px-4 transition-colors duration-state-change ease-state-change ${
+                      isWeekly
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="font-label text-label-lg">Weekly</span>
+                  </button>
+                  <button type="button" role="tab" id="tab-overview-monthly" aria-selected="${!isWeekly}" tabindex="${!isWeekly ? 0 : -1}"
+                    data-period-target="overview" data-period-value="monthly"
+                    class="rounded-full py-2 px-4 transition-colors duration-state-change ease-state-change ${
+                      !isWeekly
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="font-label text-label-lg">Monthly</span>
+                  </button>
+                </div>
+
+                <div role="tabpanel" id="panel-overview-weekly" aria-labelledby="tab-overview-weekly" ${isWeekly ? 'tabindex="0"' : 'hidden'} class="mt-4">
+                  ${isWeekly ? renderBarChart(weeklyData.bars, {
+                    trackHeightClass: 'h-24',
+                    barWidthClass: 'w-3',
+                    gridColsClass: 'grid-cols-7 gap-3',
+                    inspectedKey: uiState.inspectedBarKey,
+                  }) : ''}
+                </div>
+
+                <div role="tabpanel" id="panel-overview-monthly" aria-labelledby="tab-overview-monthly" ${!isWeekly ? 'tabindex="0"' : 'hidden'} class="mt-4">
+                  ${!isWeekly ? renderBarChart(monthlyData.bars, {
+                    trackHeightClass: 'h-24',
+                    barWidthClass: 'w-3.5',
+                    gridColsClass: 'grid-cols-6 gap-4',
+                    inspectedKey: uiState.inspectedBarKey,
+                  }) : ''}
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Today's notes" class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Today's Notes</h2>
+                <a href="#ledger" data-nav-link="ledger"
+                  class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                  See all
+                </a>
+              </div>
+
+              ${todayNotes.length ? `
+                <ul class="flex flex-col gap-3">
+                  ${todayNotes.map((n) => renderNoteRow(n, { subtitleMode: 'time' })).join('')}
+                </ul>
+              ` : `
+                <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-6 text-center flex flex-col items-center gap-3">
+                  <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">edit_note</span>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No credit or debit notes logged today yet.</p>
+                  <button type="button" data-nav-link="add-note" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-5 py-2 font-label text-label-md">
+                    Add Note
+                  </button>
+                </div>
+              `}
+            </section>
+          </main>
+        `;
+      }
+
+      function renderLedger() {
+        const totalBalance = store.getTotalBalance();
+        const isWeekly = uiState.ledgerPeriod === 'weekly';
+
+        let periodLabel = '';
+        let periodTotal = 0;
+        let prevTotal = 0;
+        let chartMarkup = '';
+        let reportSummary = null;
+
+        if (isWeekly) {
+          const currentWeek = store.getWeekSeries(uiState.ledgerWeekStart);
+          const prevWeek = store.getWeekSeries(addDays(uiState.ledgerWeekStart, -7));
+          periodLabel = 'Weekly Expenses · ' + formatWeekRange(uiState.ledgerWeekStart);
+          periodTotal = currentWeek.totalDebit;
+          prevTotal = prevWeek.totalDebit;
+          chartMarkup = renderBarChart(currentWeek.bars, {
+            trackHeightClass: 'h-32',
+            barWidthClass: 'w-3.5',
+            gridColsClass: 'grid-cols-7 gap-3',
+            inspectedKey: uiState.inspectedBarKey,
+          });
+        } else {
+          const sixMonths = store.getSixMonthSeries(uiState.ledgerMonth);
+          reportSummary = store.getMonthSummary(uiState.ledgerMonth);
+          const prevMonth = store.getMonthSummary(addMonths(uiState.ledgerMonth, -1));
+          periodLabel = 'Monthly Expenses · ' + formatMonthYear(uiState.ledgerMonth);
+          periodTotal = sixMonths.totalDebit;
+          prevTotal = prevMonth.debit;
+          chartMarkup = renderBarChart(sixMonths.bars, {
+            trackHeightClass: 'h-32',
+            barWidthClass: 'w-4',
+            gridColsClass: 'grid-cols-6 gap-4',
+            inspectedKey: uiState.inspectedBarKey,
+          });
+        }
+
+        let deltaHtml = '';
+        if (prevTotal > 0) {
+          const pctDiff = Math.round(((periodTotal - prevTotal) / prevTotal) * 100);
+          const isLower = pctDiff <= 0;
+          const badgeCls = isLower
+            ? 'text-on-credit-container bg-credit-container dark:bg-emerald-950/70 dark:text-emerald-300'
+            : 'text-on-debit-container bg-debit-container dark:bg-rose-950/70 dark:text-rose-300';
+          const sign = pctDiff > 0 ? '+' : '';
+          deltaHtml = `<span class="inline-flex items-center gap-0.5 font-label text-label-md ${badgeCls} px-2 py-0.5 rounded-full tabular-nums">${sign}${pctDiff}%</span>`;
+        }
+
+        const query = uiState.ledgerQuery.trim().toLowerCase();
+        const filteredNotes = store.getNotesSorted().filter((n) => {
+          if (!isWeekly && getYearMonth(n.date) !== uiState.ledgerMonth) return false;
+          if (uiState.ledgerFilterType !== 'all' && n.type !== uiState.ledgerFilterType) return false;
+          if (uiState.ledgerFilterCategory !== 'all' && n.category !== uiState.ledgerFilterCategory) return false;
+          if (query) {
+            const hay = (n.merchant + ' ' + n.note + ' ' + (CATEGORIES[n.category]?.label || '')).toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        const activeCategoryObj = uiState.ledgerFilterCategory !== 'all'
+          ? CATEGORIES[uiState.ledgerFilterCategory]
+          : null;
+
+        return `
+          ${renderTopHeader({ subtitle: 'Balance ' + formatCurrency(totalBalance), title: 'Ledger' })}
+
+          <main class="flex flex-col gap-section">
+            <section aria-label="Expense breakdown" class="flex flex-col gap-4">
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(periodLabel)}</p>
+                  <div class="flex items-baseline gap-2.5 mt-0.5">
+                    <p class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">${escapeHtml(formatCurrency(periodTotal))}</p>
+                    ${deltaHtml}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-action="period-prev" aria-label="Previous period"
+                    class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <button type="button" data-action="period-next" aria-label="Next period"
+                    class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+
+              ${chartMarkup}
+
+              ${reportSummary ? `
+                <div class="grid grid-cols-3 gap-2 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container p-3">
+                  <div><p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Income</p><p class="font-title text-title-md text-credit tabular-nums">${escapeHtml(formatCurrency(reportSummary.credit))}</p></div>
+                  <div><p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Expenses</p><p class="font-title text-title-md text-debit tabular-nums">${escapeHtml(formatCurrency(reportSummary.debit))}</p></div>
+                  <div><p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net</p><p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">${escapeHtml((reportSummary.credit - reportSummary.debit < 0 ? '−' : '+') + formatCurrency(Math.abs(reportSummary.credit - reportSummary.debit)))}</p></div>
+                </div>
+              ` : ''}
+
+              <div class="w-full">
+                <div role="tablist" aria-label="Ledger period" data-tablist="ledger-period"
+                  class="grid grid-cols-2 gap-2 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <button type="button" role="tab" id="tab-ledger-weekly" aria-selected="${isWeekly}" tabindex="${isWeekly ? 0 : -1}"
+                    data-period-target="ledger" data-period-value="weekly"
+                    class="rounded-full py-2 px-4 transition-colors duration-state-change ease-state-change ${
+                      isWeekly
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="font-label text-label-lg">Weekly</span>
+                  </button>
+                  <button type="button" role="tab" id="tab-ledger-monthly" aria-selected="${!isWeekly}" tabindex="${!isWeekly ? 0 : -1}"
+                    data-period-target="ledger" data-period-value="monthly"
+                    class="rounded-full py-2 px-4 transition-colors duration-state-change ease-state-change ${
+                      !isWeekly
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="font-label text-label-lg">Monthly</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Credit and debit notes" class="flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Credit &amp; Debit Notes</h2>
+                <div class="flex items-center gap-1.5" role="group" aria-label="Filter notes">
+                  ${['all', 'debit', 'credit'].map((type) => {
+                    const active = uiState.ledgerFilterType === type;
+                    const label = type === 'all' ? 'All' : type === 'debit' ? 'Debit' : 'Credit';
+                    return `
+                      <button type="button" data-filter-type="${type}" aria-pressed="${active}"
+                        class="px-2.5 py-1 rounded-full font-label text-label-md transition-colors duration-state-change ${
+                          active
+                            ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                            : 'bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant'
+                        }">
+                        ${label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <search>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="ledger-search" type="search" value="${escapeHtml(uiState.ledgerQuery)}"
+                    placeholder="Search merchant or note"
+                    aria-label="Search merchant or note"
+                    autocorrect="off" autocapitalize="none" spellcheck="false"
+                    class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-4 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary">
+                </div>
+              </search>
+
+              ${activeCategoryObj ? `
+                <div class="flex items-center justify-between rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 py-2">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Category: <strong>${escapeHtml(activeCategoryObj.label)}</strong>
+                  </span>
+                  <button type="button" data-action="clear-category-filter" class="font-label text-label-md text-accent hover:underline">
+                    Clear filter
+                  </button>
+                </div>
+              ` : ''}
+
+              ${filteredNotes.length ? `
+                <ul class="flex flex-col gap-3">
+                  ${filteredNotes.map((n) => renderNoteRow(n, { subtitleMode: 'date' })).join('')}
+                </ul>
+              ` : `
+                <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-6 text-center">
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No matching notes found.</p>
+                </div>
+              `}
+            </section>
+          </main>
+        `;
+      }
+
+      function renderCategories() {
+        const totalBalance = store.getTotalBalance();
+        const currentMonth = getYearMonth(store.getTodayKey());
+        const breakdown = store.getCategoryBreakdown(currentMonth);
+        const debitCategories = breakdown.filter((c) => c.id !== 'income');
+        const maxDebitCat = Math.max(...debitCategories.map((c) => c.total), 1);
+
+        const selected = uiState.categoriesSelected;
+        const matchingNotes = store.getNotesSorted().filter((n) => {
+          if (getYearMonth(n.date) !== currentMonth) return false;
+          if (selected === 'all') return true;
+          return n.category === selected;
+        });
+
+        return `
+          ${renderTopHeader({ subtitle: 'Balance ' + formatCurrency(totalBalance), title: 'Categories' })}
+
+          <main class="flex flex-col gap-section">
+            <section aria-label="Monthly category totals" class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">${escapeHtml(formatMonthYear(currentMonth))}</h2>
+                ${selected !== 'all' ? `
+                  <button type="button" data-select-category="all" class="font-label text-label-md text-accent hover:underline">
+                    Show all
+                  </button>
+                ` : '<span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to filter</span>'}
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                ${breakdown.map((cat) => {
+                  const isIncome = cat.id === 'income';
+                  const isSelected = selected === cat.id;
+                  const barPct = isIncome ? 100 : Math.max(8, Math.round((cat.total / maxDebitCat) * 100));
+                  return `
+                    <button type="button" data-select-category="${cat.id}" aria-pressed="${isSelected}"
+                      class="text-left rounded-xl p-4 flex flex-col gap-3 transition-all duration-state-change ${
+                        isSelected
+                          ? 'bg-light-surface-container dark:bg-dark-surface-container-high ring-2 ring-light-primary dark:ring-dark-primary'
+                          : 'bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high'
+                      }">
+                      <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-md ${cat.tintBg} ${cat.tintText} flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${cat.icon}</span>
+                        </span>
+                        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${cat.count} ${cat.count === 1 ? 'note' : 'notes'}</span>
+                      </div>
+                      <div>
+                        <p class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(cat.label)}</p>
+                        <p class="font-title text-title-lg ${isIncome ? 'text-credit dark:text-emerald-400' : 'text-light-on-surface dark:text-dark-on-surface'} tabular-nums">
+                          ${isIncome ? '+' : ''}${escapeHtml(formatCurrency(cat.total))}
+                        </p>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-light-surface dark:bg-dark-surface-container-lowest overflow-hidden">
+                        <div class="h-full rounded-full ${cat.accentBar}" style="width: ${barPct}%"></div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <section aria-label="Category entries" class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  ${selected === 'all' ? 'This Month' : escapeHtml(CATEGORIES[selected]?.label || '') + ' Notes'}
+                </h2>
+                <button type="button" data-action="open-in-ledger"
+                  class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  Open in Ledger
+                </button>
+              </div>
+
+              ${matchingNotes.length ? `
+                <ul class="flex flex-col gap-3">
+                  ${matchingNotes.map((n) => renderNoteRow(n, { subtitleMode: 'date' })).join('')}
+                </ul>
+              ` : `
+                <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-6 text-center">
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No entries in this category for ${escapeHtml(formatMonthYear(currentMonth))}.</p>
+                </div>
+              `}
+            </section>
+          </main>
+        `;
+      }
+
+      function renderAddNote() {
+        const draft = uiState.draftNote || createFreshDraft();
+        const isDebit = draft.type === 'debit';
+        const isEditing = Boolean(uiState.editingNoteId);
+        const todayKey = store.getTodayKey();
+        const friendlyStamp = formatFriendlyDateTime(draft.date, draft.time, todayKey);
+
+        return `
+          <header class="flex items-center justify-between mb-6">
+            <button type="button" data-action="back-from-add" aria-label="Back"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <h1 id="view-heading" tabindex="-1" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface focus:outline-none">
+              ${isEditing ? 'Edit Note' : 'Add Note'}
+            </h1>
+            <span class="w-10 h-10" aria-hidden="true"></span>
+          </header>
+
+          <main class="flex-1 flex flex-col">
+            <form id="note-form" novalidate class="flex-1 flex flex-col gap-section">
+              <div class="w-full">
+                <div role="tablist" aria-label="Note type" data-tablist="note-type"
+                  class="grid grid-cols-2 gap-2 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <button type="button" role="tab" id="tab-debit" aria-selected="${isDebit}" tabindex="${isDebit ? 0 : -1}"
+                    data-note-type-tab="debit"
+                    class="inline-flex items-center justify-center gap-2 rounded-full py-2.5 px-4 transition-colors duration-state-change ease-state-change ${
+                      isDebit
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                    <span class="font-label text-label-lg">Debit</span>
+                  </button>
+                  <button type="button" role="tab" id="tab-credit" aria-selected="${!isDebit}" tabindex="${!isDebit ? 0 : -1}"
+                    data-note-type-tab="credit"
+                    class="inline-flex items-center justify-center gap-2 rounded-full py-2.5 px-4 transition-colors duration-state-change ease-state-change ${
+                      !isDebit
+                        ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+                        : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
+                    }">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+                    <span class="font-label text-label-lg">Credit</span>
+                  </button>
+                </div>
+              </div>
+
+              <section aria-label="Amount" class="field-group amount-box rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-6 text-center transition-shadow">
+                <label for="note-amount" class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-2">Amount</label>
+                <div class="inline-flex items-baseline justify-center gap-1">
+                  <span id="amount-prefix" class="font-display text-display-lg-mobile text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${isDebit ? '−' : '+'}${escapeHtml(getCurrencySymbol())}</span>
+                  <input id="note-amount" name="amount" type="text" inputmode="decimal" required
+                    placeholder="0.00"
+                    value="${escapeHtml(draft.amount)}"
+                    data-error="amount-error"
+                    aria-invalid="false"
+                    enterkeyhint="next"
+                    class="w-40 bg-transparent border-0 p-0 text-center font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/40 dark:placeholder:text-dark-on-surface-variant/40 tabular-nums focus:ring-0 focus:outline-none">
+                </div>
+                <p id="amount-error" class="field-error items-center justify-center gap-1.5 mt-2 font-body text-body-md text-debit dark:text-rose-300">
+                  <span role="img" aria-label="Error">!</span>
+                  <span>Enter a valid amount greater than zero.</span>
+                </p>
+              </section>
+
+              <fieldset class="flex flex-col gap-3">
+                <legend class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant mb-3">Category</legend>
+                <div class="grid grid-cols-4 gap-3">
+                  ${Object.values(CATEGORIES).map((cat) => {
+                    const selected = draft.category === cat.id;
+                    return `
+                      <button type="button" data-cat-btn="${cat.id}" aria-pressed="${selected}"
+                        class="flex flex-col items-center gap-1.5 p-2.5 px-1 rounded-md transition-all duration-state-change ${
+                          selected
+                            ? 'bg-light-surface-container dark:bg-dark-surface-container-high ring-2 ring-light-primary dark:ring-dark-primary'
+                            : 'bg-light-surface-container-low dark:bg-dark-surface-container'
+                        }">
+                        <span class="w-10 h-10 rounded-md ${cat.tintBg} ${cat.tintText} flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${cat.icon}</span>
+                        </span>
+                        <span class="font-label text-label-md ${
+                          selected
+                            ? 'text-light-on-surface dark:text-dark-on-surface'
+                            : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
+                        }">${escapeHtml(cat.label)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </fieldset>
+
+              <section aria-label="Details" class="flex flex-col gap-4">
+                <div class="field-group flex flex-col gap-1.5">
+                  <label for="note-merchant" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Merchant or Source <span aria-hidden="true">*</span>
+                  </label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">storefront</span>
+                    <input id="note-merchant" name="merchant" type="text" required maxlength="60"
+                      value="${escapeHtml(draft.merchant)}"
+                      placeholder="e.g., Trader Joe's or Client"
+                      data-error="merchant-error"
+                      aria-invalid="false"
+                      enterkeyhint="next"
+                      class="w-full rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant pl-11 pr-4 py-3 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  </div>
+                  <p id="merchant-error" class="field-error items-center gap-1.5 font-body text-body-md text-debit dark:text-rose-300">
+                    <span role="img" aria-label="Error">!</span>
+                    <span>Please enter a merchant or source name.</span>
+                  </p>
+                </div>
+
+                <div class="field-group flex flex-col gap-1.5">
+                  <label for="note-memo" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Credit / Debit Note</label>
+                  <input id="note-memo" name="note" type="text" maxlength="100"
+                    value="${escapeHtml(draft.note)}"
+                    placeholder="e.g., Dinner with team, split bill"
+                    aria-describedby="note-memo-hint"
+                    enterkeyhint="done"
+                    class="w-full rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 py-3 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <span id="note-memo-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Adds context to your weekly and monthly ledger.</span>
+                </div>
+
+                <div class="flex flex-col gap-2 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container px-4 py-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 text-light-on-surface-variant dark:text-dark-on-surface-variant min-w-0">
+                      <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">calendar_today</span>
+                      <span id="draft-timestamp-label" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">${escapeHtml(friendlyStamp)}</span>
+                    </div>
+                    <button type="button" id="toggle-date-editor" aria-expanded="${uiState.dateEditorOpen}" aria-controls="date-editor-panel"
+                      class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface px-2 py-1 rounded-sm">
+                      ${uiState.dateEditorOpen ? 'Done' : 'Edit'}
+                    </button>
+                  </div>
+
+                  <div id="date-editor-panel" ${uiState.dateEditorOpen ? '' : 'hidden'} class="grid grid-cols-2 gap-2.5 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</span>
+                      <input id="note-date" name="date" type="date" value="${escapeHtml(draft.date)}" required
+                        class="w-full rounded-sm bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Time</span>
+                      <input id="note-time" name="time" type="time" value="${escapeHtml(draft.time)}" required
+                        class="w-full rounded-sm bg-light-surface dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <div class="mt-auto pt-4">
+                <button type="submit"
+                  class="w-full inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-6 py-3.5 transition-opacity duration-state-change ease-state-change hover:opacity-90">
+                  <span id="save-cta-label" class="font-label text-label-lg">
+                    ${isEditing ? (isDebit ? 'Update Debit Note' : 'Update Credit Note') : (isDebit ? 'Save Debit Note' : 'Save Credit Note')}
+                  </span>
+                </button>
+              </div>
+            </form>
+          </main>
+        `;
+      }
+
+      function render() {
+        updateDocumentTitle();
+        updateBottomNav();
+
+        if (uiState.route === 'overview') appMain.innerHTML = renderOverview();
+        else if (uiState.route === 'ledger') appMain.innerHTML = renderLedger();
+        else if (uiState.route === 'categories') appMain.innerHTML = renderCategories();
+        else if (uiState.route === 'add-note') {
+          appMain.innerHTML = renderAddNote();
+          bindAddNoteFormHandlers();
+        }
+
+        appMain.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (!el.hasAttribute('aria-invalid')) el.setAttribute('aria-invalid', 'false');
+        });
+      }
+
+      function bindAddNoteFormHandlers() {
+        const form = document.getElementById('note-form');
+        const amountInput = document.getElementById('note-amount');
+        const merchantInput = document.getElementById('note-merchant');
+        const memoInput = document.getElementById('note-memo');
+        const dateInput = document.getElementById('note-date');
+        const timeInput = document.getElementById('note-time');
+        if (!form || !amountInput) return;
+
+        const validateAmountValue = () => {
+          const raw = amountInput.value.trim().replaceAll(',', '').replace(/^[^\d+-]+/, '');
+          const num = Number(raw);
+          if (!raw || !Number.isFinite(num) || num <= 0) {
+            amountInput.setCustomValidity('Enter a valid amount greater than zero.');
+          } else {
+            amountInput.setCustomValidity('');
+          }
+        };
+
+        amountInput.addEventListener('input', () => {
+          uiState.draftNote.amount = amountInput.value;
+          validateAmountValue();
+        });
+        amountInput.addEventListener('blur', validateAmountValue);
+
+        merchantInput?.addEventListener('input', () => {
+          uiState.draftNote.merchant = merchantInput.value;
+          merchantInput.setCustomValidity(merchantInput.value.trim() ? '' : 'Please enter a merchant or source.');
+        });
+        memoInput?.addEventListener('input', () => {
+          uiState.draftNote.note = memoInput.value;
+        });
+
+        const refreshStamp = () => {
+          const label = document.getElementById('draft-timestamp-label');
+          if (label) label.textContent = formatFriendlyDateTime(uiState.draftNote.date, uiState.draftNote.time, store.getTodayKey());
+        };
+        dateInput?.addEventListener('change', () => {
+          if (dateInput.value) {
+            uiState.draftNote.date = dateInput.value;
+            refreshStamp();
+          }
+        });
+        timeInput?.addEventListener('change', () => {
+          if (timeInput.value) {
+            uiState.draftNote.time = timeInput.value;
+            refreshStamp();
+          }
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          validateAmountValue();
+          if (merchantInput) {
+            merchantInput.setCustomValidity(merchantInput.value.trim() ? '' : 'Please enter a merchant or source.');
+          }
+          if (!validateFormAndFocus(form)) return;
+
+          const cleanAmount = Number(amountInput.value.trim().replaceAll(',', '').replace(/^[^\d+-]+/, ''));
+          const payload = {
+            type: uiState.draftNote.type,
+            amount: cleanAmount,
+            category: uiState.draftNote.category,
+            merchant: merchantInput.value.trim(),
+            note: memoInput.value.trim(),
+            date: uiState.draftNote.date,
+            time: uiState.draftNote.time,
+          };
+
+          if (uiState.editingNoteId) {
+            store.updateNote(uiState.editingNoteId, payload);
+            showToast('Updated ' + payload.merchant);
+          } else {
+            store.addNote(payload);
+            showToast('Saved ' + (payload.type === 'credit' ? 'credit' : 'debit') + ' note for ' + payload.merchant);
+          }
+
+          resetFormValidation(form);
+          navigate('ledger');
+        });
+      }
+
+      function handleOpenSettings() {
+        store.markNotificationsRead();
+        const weekly = store.getRolling7DaySeries(store.getTodayKey());
+        openSettingsDialog({
+          dialog: settingsDialog,
+          stats: { weeklyDebit: weekly.totalDebit, noteCount: store.state.notes.length },
+          currentBalance: store.getTotalBalance(),
+          currency: store.state.currency,
+          onSetBalance: (amount) => {
+            store.setCurrentBalance(amount);
+            showToast('Current balance updated');
+          },
+          onCurrencyChange: (code) => {
+            store.setCurrency(code);
+            showToast('Currency set to ' + code);
+          },
+          onExportCsv: () => {
+            const csv = store.toCsv();
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'minimal-expense-' + store.getTodayKey() + '.csv';
+            document.body.append(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Ledger exported as CSV');
+          },
+          onResetDemo: () => {
+            store.resetDemoData();
+            initPeriodAnchors();
+            showToast('All expenses and balance reset to zero');
+            render();
+          },
+        });
+      }
+
+      function handleOpenNoteDetail(noteId) {
+        const note = store.getNoteById(noteId);
+        if (!note) return;
+        openNoteDetailDialog({
+          dialog: noteDialog,
+          note,
+          todayKey: store.getTodayKey(),
+          onEdit: (target) => navigate('add-note', { editNoteId: target.id }),
+          onDelete: (target) => {
+            store.deleteNote(target.id);
+            showToast('Deleted ' + target.merchant);
+          },
+        });
+      }
+
+      function handleTablistKeydown(e) {
+        const tab = e.target.closest('[role="tab"]');
+        if (!tab) return;
+        const tablist = tab.closest('[role="tablist"]');
+        if (!tablist) return;
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const idx = tabs.indexOf(tab);
+        if (idx === -1) return;
+
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const nextTab = tabs[nextIdx];
+          nextTab.click();
+          nextTab.focus();
+        }
+      }
+
+      function bindGlobalEvents() {
+        document.addEventListener('keydown', handleTablistKeydown);
+
+        document.addEventListener('click', (e) => {
+          const navTrigger = e.target.closest('[data-nav-route], [data-nav-link]');
+          if (navTrigger) {
+            e.preventDefault();
+            navigate(navTrigger.dataset.navRoute || navTrigger.dataset.navLink);
+            return;
+          }
+
+          const periodBtn = e.target.closest('[data-period-target]');
+          if (periodBtn) {
+            const target = periodBtn.dataset.periodTarget;
+            const val = periodBtn.dataset.periodValue;
+            uiState.inspectedBarKey = null;
+            if (target === 'overview') uiState.overviewPeriod = val;
+            if (target === 'ledger') uiState.ledgerPeriod = val;
+            render();
+            const focusedTabId = target === 'overview' ? 'tab-overview-' + val : 'tab-ledger-' + val;
+            document.getElementById(focusedTabId)?.focus();
+            return;
+          }
+
+          const barBtn = e.target.closest('[data-bar-key]');
+          if (barBtn) {
+            uiState.inspectedBarKey = barBtn.dataset.barKey;
+            render();
+            return;
+          }
+
+          const filterTypeBtn = e.target.closest('[data-filter-type]');
+          if (filterTypeBtn) {
+            uiState.ledgerFilterType = filterTypeBtn.dataset.filterType;
+            render();
+            return;
+          }
+
+          const catFilterBtn = e.target.closest('[data-select-category]');
+          if (catFilterBtn) {
+            const val = catFilterBtn.dataset.selectCategory;
+            uiState.categoriesSelected = uiState.categoriesSelected === val && val !== 'all' ? 'all' : val;
+            render();
+            return;
+          }
+
+          const openNoteBtn = e.target.closest('[data-open-note]');
+          if (openNoteBtn) {
+            handleOpenNoteDetail(openNoteBtn.dataset.openNote);
+            return;
+          }
+
+          const noteTypeTab = e.target.closest('[data-note-type-tab]');
+          if (noteTypeTab && uiState.draftNote) {
+            const nextType = noteTypeTab.dataset.noteTypeTab;
+            uiState.draftNote.type = nextType;
+            if (nextType === 'credit' && uiState.draftNote.category !== 'income') {
+              uiState.draftNote.category = 'income';
+            } else if (nextType === 'debit' && uiState.draftNote.category === 'income') {
+              uiState.draftNote.category = 'food';
+            }
+            render();
+            document.getElementById('tab-' + nextType)?.focus();
+            return;
+          }
+
+          const catPickBtn = e.target.closest('[data-cat-btn]');
+          if (catPickBtn && uiState.draftNote) {
+            uiState.draftNote.category = catPickBtn.dataset.catBtn;
+            render();
+            return;
+          }
+
+          const actionEl = e.target.closest('[data-action]');
+          if (actionEl) {
+            const action = actionEl.dataset.action;
+            if (action === 'open-settings') {
+              handleOpenSettings();
+            } else if (action === 'period-prev') {
+              uiState.inspectedBarKey = null;
+              if (uiState.ledgerPeriod === 'weekly') uiState.ledgerWeekStart = addDays(uiState.ledgerWeekStart, -7);
+              else uiState.ledgerMonth = addMonths(uiState.ledgerMonth, -1);
+              render();
+            } else if (action === 'period-next') {
+              uiState.inspectedBarKey = null;
+              if (uiState.ledgerPeriod === 'weekly') uiState.ledgerWeekStart = addDays(uiState.ledgerWeekStart, 7);
+              else uiState.ledgerMonth = addMonths(uiState.ledgerMonth, 1);
+              render();
+            } else if (action === 'clear-category-filter') {
+              uiState.ledgerFilterCategory = 'all';
+              render();
+            } else if (action === 'open-in-ledger') {
+              navigate('ledger', { filterCategory: uiState.categoriesSelected });
+            } else if (action === 'back-from-add') {
+              navigate(uiState.previousRoute || 'overview');
+            }
+            return;
+          }
+
+          if (e.target.id === 'toggle-date-editor') {
+            uiState.dateEditorOpen = !uiState.dateEditorOpen;
+            render();
+            if (uiState.dateEditorOpen) document.getElementById('note-date')?.focus();
+          }
+        });
+
+        document.addEventListener('input', (e) => {
+          if (e.target.id === 'ledger-search') {
+            const pos = e.target.selectionStart;
+            uiState.ledgerQuery = e.target.value;
+            render();
+            const input = document.getElementById('ledger-search');
+            if (input) {
+              input.focus();
+              if (typeof pos === 'number') input.setSelectionRange(pos, pos);
+            }
+          }
+        });
+
+        window.addEventListener('hashchange', () => {
+          const nextRoute = getRouteFromHash();
+          if (nextRoute === uiState.route) return;
+          if (nextRoute === 'add-note' && !uiState.draftNote) {
+            uiState.draftNote = createFreshDraft();
+          }
+          uiState.route = nextRoute;
+          render();
+        });
+
+        window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (getStoredTheme() === 'system') applyTheme('system');
+        });
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'color-scheme') applyTheme(getStoredTheme());
+        });
+      }
+
+      function bootstrap() {
+        appMain = document.getElementById('app-main');
+        bottomNav = document.getElementById('bottom-nav');
+        noteDialog = document.getElementById('note-dialog');
+        settingsDialog = document.getElementById('settings-dialog');
+        toastEl = document.getElementById('app-toast');
+
+        initPeriodAnchors();
+        uiState.route = getRouteFromHash();
+        if (uiState.route === 'add-note') {
+          uiState.draftNote = createFreshDraft();
+        }
+
+        bindDialogLightDismiss(noteDialog);
+        bindDialogLightDismiss(settingsDialog);
+        initValidation();
+        bindGlobalEvents();
+
+        store.subscribe(() => {
+          if (uiState.route !== 'add-note') render();
+        });
+
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
